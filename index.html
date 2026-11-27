@@ -1,51 +1,108 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="SmartKhoj helps you discover useful products and compare smart shopping picks.">
-<title>SmartKhoj — Find Your Smart Pick</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartKhoj - Smart Shopping</title>
 <style>
-:root{--ink:#172033;--muted:#667085;--brand:#2457e6;--soft:#f3f6ff;--line:#e7eaf1}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
-header{border-bottom:1px solid var(--line);background:#fff}.nav{max-width:1100px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{font-size:25px;font-weight:800;letter-spacing:-1px;color:var(--brand)}.logo span{color:#172033}.nav small{color:var(--muted)}
-main{max-width:1100px;margin:auto;padding:34px 22px 60px}.hero{background:linear-gradient(130deg,#edf2ff,#f8faff 60%,#e9f7ff);border-radius:24px;padding:42px 34px}
-.eyebrow{color:var(--brand);font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:1.3px}
-h1{font-size:clamp(34px,6vw,56px);line-height:1.05;max-width:650px;margin:12px 0;letter-spacing:-1.8px}
-.hero p{color:var(--muted);font-size:17px;line-height:1.6;max-width:600px}
-.search{display:flex;gap:10px;max-width:600px;margin-top:22px}.search input{flex:1;min-width:0;padding:14px 16px;border:1px solid #d7deef;border-radius:12px;font-size:15px}
-.search button,.shop{background:var(--brand);color:white;border:0;border-radius:12px;padding:14px 18px;font-weight:700;cursor:pointer}
-h2{margin:34px 0 8px;font-size:25px}.sub{color:var(--muted);margin:0 0 18px}.categories{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 28px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:10px 15px;background:#fff;color:#344054;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
-.visual{min-height:145px;display:grid;place-items:center;background:var(--soft);font-size:54px}.content{padding:18px}
-.tag{display:inline-block;background:#edf2ff;color:var(--brand);font-size:11px;font-weight:700;padding:5px 8px;border-radius:6px}
-.content h3{margin:12px 0 7px;font-size:18px}.content p{margin:0 0 16px;color:var(--muted);line-height:1.5;font-size:14px}
-.shop{display:inline-block;text-decoration:none;padding:11px 14px;font-size:14px}.note{margin-top:26px;border:1px dashed #c8d2e7;border-radius:14px;padding:15px 17px;color:#586174;font-size:13px;line-height:1.55;background:#fbfcff}
-footer{border-top:1px solid var(--line);padding:22px;color:var(--muted);text-align:center;font-size:13px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:30px 22px}.search{flex-direction:column}.search button{width:100%}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f8fc;color:#20243a}
+header{background:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #ddd}
+.logo{font-size:25px;font-weight:bold;color:#2457e6}
+.logo span{color:#172033}
+.hero{text-align:center;padding:45px 18px;background:linear-gradient(135deg,#e9efff,#fff0f5)}
+.hero h1{font-size:30px;margin:10px}
+.hero p{color:#667085}
+.search{max-width:500px;margin:20px auto;display:flex;gap:8px}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{padding:12px 18px;border:0;border-radius:10px;background:#2457e6;color:white;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:25px 16px}
+h2{margin-top:28px}
+.categories{display:flex;gap:10px;flex-wrap:wrap}
+.cat{background:white;border:1px solid #ddd;padding:12px 18px;border-radius:20px;cursor:pointer;color:#222}
+.cat.active{background:#2457e6;color:white}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:white;border-radius:14px;padding:18px;box-shadow:0 3px 12px #0000000d}
+.pic{height:130px;background:#f1f3fa;border-radius:10px;display:grid;place-items:center;font-size:55px}
+.tag{color:#2457e6;font-size:12px;font-weight:bold}
+.card h3{font-size:17px}
+.card p{font-size:14px;color:#667085;line-height:1.5}
+.shop{display:block;text-align:center;background:#2457e6;color:white;text-decoration:none;padding:12px;border-radius:9px}
+footer{text-align:center;padding:25px;color:#667085;font-size:13px}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">Smart<span>Khoj</span></div><small>Find your smart pick</small></div></header>
-<main>
+<header>
+<div class="logo">Smart<span>Khoj</span></div>
+<div>Smart Shopping Picks</div>
+</header>
+
 <section class="hero">
-<div class="eyebrow">Shop smarter, not harder</div>
-<h1>Discover useful products worth checking out.</h1>
-<p>Simple product guides, helpful comparisons and hand-picked finds — all in one place.</p>
-<form class="search" onsubmit="event.preventDefault();const q=this.querySelector('input').value.trim();document.getElementById('searchMessage').textContent=q?'Demo search: products for “'+q+'” will appear here once the catalogue is added.':'Type a product to search.';">
-<input aria-label="Search products" placeholder="Search phones, beauty, home essentials..."><button type="submit">Search</button>
-</form><p id="searchMessage" aria-live="polite" style="font-size:13px;margin-bottom:0"></p>
+<h1>Find Your Smart Pick!</h1>
+<p>Discover useful products and shop smarter.</p>
+<div class="search">
+<input id="search" placeholder="Search beauty products...">
+<button onclick="showProducts()">Search</button>
+</div>
 </section>
-<h2>Explore categories</h2><p class="sub">Choose a category to start browsing.</p>
-<div class="categories"><span class="chip">Beauty</span><span class="chip">Fashion</span><span class="chip">Home & Kitchen</span><span class="chip">Electronics</span><span class="chip">Books</span></div>
-<h2>Featured picks</h2><p class="sub">Sample cards — real products and verified links can be added later.</p>
-<section class="grid">
-<article class="card"><div class="visual">🎧</div><div class="content"><span class="tag">GADGETS</span><h3>Everyday audio picks</h3><p>A starter collection for comparing comfort, features and value.</p><a class="shop" href="#disclosure">Explore picks</a></div></article>
-<article class="card"><div class="visual">🧴</div><div class="content"><span class="tag">BEAUTY</span><h3>Daily-care essentials</h3><p>Useful basics with clear descriptions and comparison notes.</p><a class="shop" href="#disclosure">Explore picks</a></div></article>
-<article class="card"><div class="visual">🏠</div><div class="content"><span class="tag">HOME</span><h3>Smart home finds</h3><p>Practical items to make everyday tasks a little easier.</p><a class="shop" href="#disclosure">Explore picks</a></div></article>
-</section>
-<div class="note" id="disclosure"><strong>Demo notice:</strong> This starter template has no live product listings, prices, or affiliate links yet. Before publishing affiliate links, join the relevant programme, follow its current rules, and add a clear affiliate disclosure.</div>
-</main><footer>© 2026 SmartKhoj · Product information should be checked before purchase.</footer>
-</body></html>
+
+<main>
+<h2>Explore Categories</h2>
+<div class="categories">
+<button class="cat active" onclick="filter('All',this)">All</button>
+<button class="cat" onclick="filter('Beauty',this)">Beauty</button>
+<button class="cat" onclick="filter('Fashion',this)">Fashion</button>
+<button class="cat" onclick="filter('Home',this)">Home</button>
+<button class="cat" onclick="filter('Electronics',this)">Electronics</button>
+</div>
+
+<h2>Beauty & Personal Care</h2>
+<div class="products" id="products"></div>
+
+<p id="empty" style="display:none;text-align:center">No products found.</p>
+</main>
+
+<footer>
+<strong>SmartKhoj</strong><br>
+Compare products and make smarter choices.<br>
+Affiliate disclosure: We may earn a commission from qualifying purchases.
+</footer>
+
+<script>
+const items=[
+{name:"Face Wash",cat:"Beauty",icon:"🧴",desc:"Daily cleansing product. Compare ingredients and skin type."},
+{name:"Sunscreen",cat:"Beauty",icon:"☀️",desc:"Compare SPF, PA rating and skin suitability."},
+{name:"Vitamin C Serum",cat:"Beauty",icon:"✨",desc:"Compare ingredients, concentration and packaging."},
+{name:"Body Lotion",cat:"Beauty",icon:"🧴",desc:"Compare moisturising ingredients and skin type."},
+{name:"Shampoo",cat:"Beauty",icon:"🫧",desc:"Compare hair type, ingredients and quantity."},
+{name:"Lip Balm",cat:"Beauty",icon:"💄",desc:"Compare ingredients and sun protection."},
+{name:"Fashion Picks",cat:"Fashion",icon:"👕",desc:"Explore useful fashion products."},
+{name:"Home Essentials",cat:"Home",icon:"🏠",desc:"Discover practical home products."},
+{name:"Electronics",cat:"Electronics",icon:"🎧",desc:"Compare useful electronic products."}
+];
+let category="All";
+function showProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+let filtered=items.filter(x=>(category==="All"||x.cat===category)&&
+(x.name.toLowerCase().includes(q)||x.desc.toLowerCase().includes(q)));
+document.getElementById("products").innerHTML=filtered.map(x=>`
+<div class="card">
+<div class="pic">${x.icon}</div>
+<p class="tag">${x.cat}</p>
+<h3>${x.name}</h3>
+<p>${x.desc}</p>
+<a class="shop" href="#contact">Explore picks</a>
+</div>`).join("");
+document.getElementById("empty").style.display=filtered.length?"none":"block";
+}
+function filter(c,btn){
+category=c;
+document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
+btn.classList.add("active");
+showProducts();
+}
+showProducts();
+</script>
+</body>
+</html>
